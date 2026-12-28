@@ -29,3 +29,9 @@ Reemplazar `Game1.chatBox` por una subclase personalizada o un menú distinto de
 ## Interacción en pantallas táctiles
 
 La barra permite recorrer las pestañas con controles laterales cuando no caben en el ancho disponible. El historial admite arrastre vertical mediante la entrada de puntero del juego, además de los controles existentes; el arrastre termina al soltar o cerrar el chat. El selector de emojis conserva sus clics nativos. La compatibilidad táctil depende de que la versión de Android traduzca el contacto a dicha entrada y requiere validación en dispositivo.
+
+### Cambio rápido de canal (#3)
+
+En Android, con el chat abierto, pulsa el botón superior para pasar del canal indicado a la izquierda al de la derecha sin perder el borrador. Desde Discord se vuelve a Todo (envío global). El botón se oculta al elegir emojis.
+
+Si el editor nativo cubre el juego, envía `/pchat` solo para cambiar de pestaña antes de escribir. El cambio permanece activo para los siguientes mensajes. Para enviar un único mensaje a Discord sin cambiar de pestaña, usa `/discord mensaje`.

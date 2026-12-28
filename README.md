@@ -46,3 +46,9 @@ Mod independiente para **Stardew Valley 1.6.15+** (**SMAPI 4.1+**) que convierte
 - En el servidor dedicado de **Pelican 4Ever**, el administrador puede elegir en `config.json`:
   - **Obligatorio en clientes** (recomendado si la comunidad usa el canal `/d` unificado): añadir `"Pelican4Ever.Chat"` dentro de `RequiredClientMods`.
   - **Opcional en clientes**: omitir `"Pelican4Ever.Chat"` de `RequiredClientMods`; quienes lo instalen disfrutarán de pestañas, scroll, sellos `[HH:mm]` del reloj 1:1 y ruteo `/d`, mientras el servidor y **Yuki** siguen operando con normalidad.
+
+### Cambio rápido de canal (#3)
+
+En Android, con el chat abierto, pulsa el botón superior para pasar del canal indicado a la izquierda al de la derecha sin perder el borrador. Desde Discord se vuelve a Todo (envío global). El botón se oculta al elegir emojis.
+
+Si el editor nativo cubre el juego, envía `/pchat` solo para cambiar de pestaña antes de escribir. El cambio permanece activo para los siguientes mensajes. Para enviar un único mensaje a Discord sin cambiar de pestaña, usa `/discord mensaje`.

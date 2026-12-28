@@ -20,11 +20,25 @@ namespace PelicanChat.UI
 
         private readonly List<(ChatChannelType Channel, Rectangle Bounds)> tabBounds = new();
         private int firstTab;
+        private ChatChannelType? lastActive;
         private Rectangle previousBounds;
         private Rectangle nextBounds;
 
         public void Draw(SpriteBatch b, ChatViewState viewState, int boxX, int boxTopY, int boxWidth)
         {
+            // Al cambiar con teclado o comando, revela la selección aunque esté fuera de la barra.
+            if (lastActive != viewState.ActiveTab)
+            {
+                lastActive = viewState.ActiveTab;
+                if (tabBounds.Count > 0 && !tabBounds.Exists(tab => tab.Channel == viewState.ActiveTab))
+                {
+                    for (int i = 0; i < ChatViewState.TabOrder.Count; i++)
+                    {
+                        if (ChatViewState.TabOrder[i] == viewState.ActiveTab)
+                            firstTab = i;
+                    }
+                }
+            }
             tabBounds.Clear();
 
             int tabY = boxTopY - TabBarHeight + 4;
