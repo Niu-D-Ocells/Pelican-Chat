@@ -238,3 +238,9 @@ Cuando `PelicanChat` detecta que `Pelican4Ever.SVRTMP` no está instalado o est�
 ### Navegación táctil del chat
 
 En anchos reducidos, los controles laterales de la barra desplazan la ventana de pestañas. El arrastre vertical del puntero sobre los mensajes desplaza el historial; se cancela al soltar o cerrar el chat. En Android este mecanismo depende de la traducción de contactos a eventos de puntero del juego.
+
+### Cambio rápido de canal (#3)
+
+En Android, con el chat abierto, pulsa el botón superior para pasar del canal indicado a la izquierda al de la derecha sin perder el borrador. Desde Discord se vuelve a Todo (envío global). El botón se oculta al elegir emojis.
+
+Si el editor nativo cubre el juego, envía `/pchat` solo para cambiar de pestaña antes de escribir. El cambio permanece activo para los siguientes mensajes. Para enviar un único mensaje a Discord sin cambiar de pestaña, usa `/discord mensaje`.

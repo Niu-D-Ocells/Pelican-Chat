@@ -106,6 +106,11 @@ namespace PelicanChat.Core.Viewport
             }
         }
 
+        public void ToggleDiscord()
+        {
+            SelectTab(ActiveTab == ChatChannelType.Discord ? ChatChannelType.All : ChatChannelType.Discord);
+        }
+
         public void CycleTab(int step)
         {
             int idx = -1;

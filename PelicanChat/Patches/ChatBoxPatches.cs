@@ -214,6 +214,15 @@ namespace PelicanChat.Patches
             ctx.ViewState.ScrollBy(step);
         }
 
+        private static Rectangle DiscordButton(ChatBox box)
+        {
+            if (StardewModdingAPI.Constants.TargetPlatform != StardewModdingAPI.GamePlatform.Android || box.choosingEmoji)
+                return Rectangle.Empty;
+
+            int width = Math.Min(280, Game1.uiViewport.Width - 16);
+            return new Rectangle((Game1.uiViewport.Width - width) / 2, 12, width, 64);
+        }
+
         private static void Postfix_IsWithinBounds(ChatBox __instance, int x, int y, ref bool __result)
         {
             if (__result || !__instance.chatBox.Selected)
@@ -222,6 +231,12 @@ namespace PelicanChat.Patches
             ModContext? ctx = ModContext.Current;
             if (ctx == null)
                 return;
+
+            if (DiscordButton(__instance).Contains(x, y))
+            {
+                __result = true;
+                return;
+            }
 
             int boxX = __instance.xPositionOnScreen;
             int boxW = __instance.width;
@@ -244,6 +259,14 @@ namespace PelicanChat.Patches
             ModContext? ctx = ModContext.Current;
             if (ctx == null)
                 return true;
+
+            if (DiscordButton(__instance).Contains(x, y))
+            {
+                ScrollRenderer.CancelDrag();
+                ctx.ViewState.ToggleDiscord();
+                Game1.playSound("smallSelect");
+                return false;
+            }
 
             bool navigationClick = TabBar.ContainsNavigation(x, y);
             if (TabBar.TryGetClickedTab(x, y, out ChatChannelType clickedTab))
@@ -311,6 +334,13 @@ namespace PelicanChat.Patches
             if (ctx == null)
                 return true;
 
+            if (string.Equals(text_to_send.Trim(), "/pchat", StringComparison.OrdinalIgnoreCase))
+            {
+                ctx.ViewState.ToggleDiscord();
+                __instance.addInfoMessage(ChatTabBarRenderer.GetTabLabel(ctx.ViewState.ActiveTab));
+                return false;
+            }
+
             OutgoingResolution resolution = ChatRouterLogic.ResolveOutgoing(text_to_send, ctx.ViewState.ActiveTab);
             switch (resolution.Action)
             {
@@ -361,6 +391,20 @@ namespace PelicanChat.Patches
                 __instance.emojiMenuIcon.draw(b, Color.White, 0.99f);
                 if (__instance.choosingEmoji)
                     __instance.emojiMenu.draw(b);
+
+                Rectangle button = DiscordButton(__instance);
+                if (!button.IsEmpty)
+                {
+                    bool discord = ctx.ViewState.ActiveTab == ChatChannelType.Discord;
+                    string label = ChatTabBarRenderer.GetTabLabel(ctx.ViewState.ActiveTab) + " > "
+                        + ChatTabBarRenderer.GetTabLabel(discord ? ChatChannelType.All : ChatChannelType.Discord);
+                    Vector2 size = Game1.smallFont.MeasureString(label);
+                    float scale = Math.Min(1f, (button.Width - 24) / size.X);
+                    IClickableMenu.drawTextureBox(b, button.X, button.Y, button.Width, button.Height,
+                        discord ? Color.LightBlue : Color.White);
+                    b.DrawString(Game1.smallFont, label, button.Center.ToVector2(), Game1.textColor,
+                        0f, size / 2, scale, SpriteEffects.None, 1f);
+                }
 
                 if (__instance.isWithinBounds(Game1.getMouseX(), Game1.getMouseY()) && !Game1.options.hardwareCursor)
                 {

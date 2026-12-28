@@ -8,6 +8,26 @@ namespace PelicanChat.Tests;
 
 public class ChatViewStateTests
 {
+    [Theory]
+    [InlineData(ChatChannelType.All)]
+    [InlineData(ChatChannelType.Local)]
+    [InlineData(ChatChannelType.Whisper)]
+    [InlineData(ChatChannelType.Global)]
+    [InlineData(ChatChannelType.System)]
+    public void ToggleDiscord_RoutesToDiscordThenReturnsToNormalChat(ChatChannelType initial)
+    {
+        var state = new ChatViewState(new ChatConfig());
+        state.SelectTab(initial);
+        state.AddEntry(MakeEntry(1, ChatChannelType.Discord));
+        state.ToggleDiscord();
+        Assert.Equal(ChatChannelType.Discord, state.ActiveTab);
+        Assert.Equal(0, state.CurrentTab.UnreadCount);
+        Assert.Equal(OutgoingActionKind.SendDiscord, ChatRouterLogic.ResolveOutgoing("hola", state.ActiveTab).Action);
+        state.ToggleDiscord();
+        Assert.Equal(ChatChannelType.All, state.ActiveTab);
+        Assert.Equal(OutgoingActionKind.SendGlobal, ChatRouterLogic.ResolveOutgoing("hola", state.ActiveTab).Action);
+    }
+
     private static ChatEntry MakeEntry(long id, ChatChannelType channel, int height = 30, bool isCritical = false) =>
         new()
         {
